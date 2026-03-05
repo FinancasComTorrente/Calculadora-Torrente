@@ -42,10 +42,10 @@ export default function Header() {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.7 }}
-                        title="Regra: 0,5% ao mês + TR (Taxa Referencial). Como a Selic está acima de 8,5% a.a., o rendimento é fixo em 0,5% + a variação da TR do período."
+                        title="Projeção Anual: Baseada na regra de 0,5% a.m. + TR. Com a Selic acima de 8,5% a.a., o rendimento anual projetado fica em torno de 8,35%, variando conforme a TR acumulada."
                     >
                         <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
-                        <span className="text-blue-400">Poupança: 0,67% a.m.</span>
+                        <span className="text-blue-400">Poupança: 8,35% a.a.</span>
                     </motion.div>
                 </div>
             </div>
