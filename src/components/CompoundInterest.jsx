@@ -84,7 +84,7 @@ export default function CompoundInterest({ onResult }) {
                 </div>
             </div>
 
-            <div className="glass-card p-6 sm:p-8 md:p-10 lg:p-12 no-print">
+            <div className="glass-card no-print">
                 <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center">
                         <DollarSign className="w-6 h-6 text-amber-400" />
@@ -137,7 +137,7 @@ export default function CompoundInterest({ onResult }) {
             {result && (
                 <motion.div
                     ref={reportRef}
-                    className="glass-card p-6 sm:p-8 md:p-10 lg:p-12 space-y-8"
+                    className="glass-card space-y-8"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4 }}

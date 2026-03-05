@@ -43,7 +43,7 @@ function App() {
         <div className="min-h-screen flex flex-col items-center relative w-full overflow-x-hidden">
             <Header />
 
-            <main className="flex-1 w-full max-w-6xl mx-auto flex flex-col px-6 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12 lg:px-12 lg:py-14">
+            <main className="flex-1 w-full max-w-6xl mx-auto flex flex-col px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-10 lg:px-10 lg:py-12">
                 <AnimatePresence mode="wait">
                     {!activeTab ? (
                         <motion.div
@@ -82,10 +82,6 @@ function App() {
                                     </button>
                                 ))}
                             </div>
-
-                            <div className="w-full pt-12 mt-4 border-t border-white/5">
-                                <InfoCards />
-                            </div>
                         </motion.div>
                     ) : (
                         <motion.div
@@ -110,6 +106,11 @@ function App() {
                         </motion.div>
                     )}
                 </AnimatePresence>
+
+                {/* Always show InfoCards at the bottom for premium context */}
+                <div className="w-full pt-8 mt-6 border-t border-white/5 no-print">
+                    <InfoCards />
+                </div>
             </main>
 
             <Footer />

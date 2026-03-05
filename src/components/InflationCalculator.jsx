@@ -84,7 +84,7 @@ export default function InflationCalculator({ onResult }) {
                 </div>
             </div>
 
-            <div className="glass-card p-6 sm:p-8 md:p-10 lg:p-12 no-print">
+            <div className="glass-card no-print">
                 <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-lg bg-red-500/10 flex items-center justify-center">
                         <TrendingDown className="w-6 h-6 text-red-400" />
