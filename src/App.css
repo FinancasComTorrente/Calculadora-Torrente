@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Classic hex/rgb values instead of oklab to prevent html2canvas crashes */
+  --background: #060b14;
+  --foreground: #ffffff;
+  --card: #0a1222;
+  --card-foreground: #ffffff;
+  --popover: #0a1222;
+  --popover-foreground: #ffffff;
+  --primary: #d4a853;
+  --primary-foreground: #060b14;
+  --secondary: #132035;
+  --secondary-foreground: #ffffff;
+  --muted: #1a2744;
+  --muted-foreground: #8f9bba;
+  --accent: #d4a853;
+  --accent-foreground: #060b14;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #1e2d4a;
+  --input: #132035;
+  --ring: #d4a853;
+  --radius: 1rem;
+
+  /* Custom Torrente Colors */
+  --torrente-navy: #050b14;
+  --torrente-navy-light: #162238;
+  --torrente-navy-mid: #0d1627;
+  --torrente-gold: #d4a853;
+  --torrente-gold-light: #f4d078;
+  --torrente-gold-dark: #b5802b;
+  --torrente-blue-accent: #3b82f6;
+  --torrente-green: #22c55e;
+  --torrente-red: #ef4444;
+  --torrente-glass: rgba(22, 34, 56, 0.4);
+  --torrente-glass-border: rgba(212, 168, 83, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at top right, var(--torrente-navy-light) 0%, var(--torrente-navy-mid) 40%, var(--torrente-navy) 100%);
+  background-attachment: fixed;
+  color: white;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Glass card effect (Modern Luxury) */
+.glass-card {
+  background: var(--torrente-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--torrente-glass-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.glass-card-hover {
+  background: var(--torrente-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--torrente-glass-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(212, 168, 83, 0.15) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px rgba(5, 11, 20, 0.5),
+    0 0 40px rgba(212, 168, 83, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-color: rgba(212, 168, 83, 0.4);
+}
+
+.glass-card-hover:hover::before {
+  opacity: 1;
+}
+
+/* Gold gradient button (Metallic) */
+.btn-gold {
+  background: linear-gradient(135deg, #fdf1c4 0%, var(--torrente-gold-light) 25%, var(--torrente-gold) 60%, var(--torrente-gold-dark) 100%);
+  color: #050b14;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.75rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(212, 168, 83, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(212, 168, 83, 0.4);
+  filter: brightness(1.1);
+}
+
+.btn-gold:active {
+  transform: translateY(0px);
+}
+
+/* Input styling */
+.input-torrente {
+  background: rgba(10, 22, 40, 0.6);
+  border: 1px solid rgba(212, 168, 83, 0.2);
+  border-radius: 0.75rem;
+  color: white;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+}
+
+.input-torrente:focus {
+  outline: none;
+  border-color: var(--torrente-gold);
+  box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.15);
+}
+
+.input-torrente::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Tab styling */
+.tab-active {
+  background: linear-gradient(135deg, var(--torrente-gold-light), var(--torrente-gold));
+  color: var(--torrente-navy);
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(212, 168, 83, 0.25);
+}
+
+/* Badge pulse animation */
+@keyframes badge-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.badge-pulse {
+  animation: badge-pulse 3s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--torrente-navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--torrente-gold-dark);
+  border-radius: 3px;
+}
+
+/* Profile cards */
+.profile-card {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.profile-card:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.profile-card.selected {
+  border-color: var(--torrente-gold);
+  box-shadow: 0 0 0 2px var(--torrente-gold), 0 8px 25px rgba(212, 168, 83, 0.3);
+}
+
+/* Print / PDF styles */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  body {
+    background: white !important;
+    color: #0A1628 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 11pt !important;
+  }
+
+  .no-print,
+  nav,
+  header:not(.print\:block),
+  footer,
+  .tab-list {
+    display: none !important;
+  }
+
+  .glass-card {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #0A1628 !important;
+    padding: 0 !important;
+    margin-bottom: 2mm !important;
+  }
+
+  .text-white {
+    color: #0A1628 !important;
+  }
+
+  .text-white\/40,
+  .text-white\/50,
+  .text-white\/60,
+  .text-white\/70,
+  .text-white\/90 {
+    color: #4B5563 !important;
+  }
+
+  .bg-white\/5 {
+    background-color: #F3F4F6 !important;
+    border-color: #E5E7EB !important;
+  }
+
+  .text-amber-400 {
+    color: #B88A3A !important;
+  }
+
+  /* Browser print SVG fill fix */
+  .chart-area-fill {
+    fill: #fdf1c4 !important;
+  }
+
+  /* Force single page elements to be more compact */
+  .grid {
+    gap: 4mm !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin-bottom: 2mm !important;
+  }
+}
+
+/* Fade in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Shimmer effect for gold elements */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.gold-shimmer {
+  background: linear-gradient(90deg, var(--torrente-gold-dark), var(--torrente-gold-light), var(--torrente-gold), var(--torrente-gold-light), var(--torrente-gold-dark));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
